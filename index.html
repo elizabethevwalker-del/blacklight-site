@@ -183,6 +183,18 @@ nav.scrolled{border-color:rgba(14,14,14,.08)}
 .marquee-track b{color:var(--lime)}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
+/* pause button for looping motion */
+.motion-row{display:flex;justify-content:flex-end;margin-top:18px}
+.motion-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border:2px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);font:700 13px var(--body);cursor:pointer}
+.motion-btn:hover{background:var(--lime)}
+.motion-btn:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.motion-btn svg{width:14px;height:14px}
+.motion-btn .i-play{display:none}
+.motion-off .motion-btn .i-play{display:block}
+.motion-off .motion-btn .i-pause{display:none}
+.motion-off .marquee-track,.motion-off .phone,.motion-off .rec i,.motion-off .bokeh{animation-play-state:paused}
+.motion-off .reactions{display:none}
+
 /* ---------- SECTION HEADS ---------- */
 section{padding:110px 0 30px}
 .sec-head{display:flex;align-items:center;gap:26px;margin-bottom:44px}
@@ -259,7 +271,7 @@ section{padding:110px 0 30px}
 .reel .rail svg{width:24px;height:24px}
 .reel .meta{position:absolute;left:16px;right:16px;bottom:16px}
 .tag{display:inline-block;background:var(--lime);color:var(--ink);font:800 11px var(--body);letter-spacing:1px;text-transform:uppercase;padding:5px 9px;border-radius:6px;margin-bottom:9px}
-.reel h4{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.05;letter-spacing:-.3px;margin-bottom:6px}
+.reel h3{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.05;letter-spacing:-.3px;margin-bottom:6px}
 .reel p{font-size:13.5px;line-height:1.4;opacity:.9}
 .r1 .big,.r2 .big,.r3 .big,.r4 .big{mix-blend-mode:normal;color:var(--lime);text-shadow:0 2px 14px rgba(0,0,0,.75)}
 .r1 .bg::after{background:linear-gradient(180deg,rgba(0,0,0,.25) 0,transparent 22%,transparent 50%,rgba(0,0,0,.88) 78%)}
@@ -324,22 +336,24 @@ section{padding:110px 0 30px}
 form.dm-body{padding:22px;display:grid;gap:14px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{display:flex;flex-direction:column;gap:6px}
-.field label{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.field label,.field .group-label{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
 .field input,.field textarea,.field select{
-  font:500 16px var(--body);color:var(--ink);background:var(--cream);border:2px solid var(--grey);border-radius:14px;padding:13px 15px;outline:none;transition:border-color .2s, background .2s;
+  font:500 16px var(--body);color:var(--ink);background:var(--cream);border:2px solid #857C72;border-radius:14px;padding:13px 15px;outline:none;transition:border-color .2s, background .2s;
 }
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--ink);background:#fff}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px var(--lilac-deep)}
+.field ::placeholder{color:var(--muted);opacity:1}
 .field textarea{min-height:130px;resize:vertical}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pills input{display:none}
+.pills{position:relative;display:flex;flex-wrap:wrap;gap:8px}
+.pills input{position:absolute;width:1px;height:1px;padding:0;margin:0;border:0;opacity:0;overflow:hidden;pointer-events:none}
+.pills input:focus-visible + label{outline:3px solid var(--violet);outline-offset:3px}
 .pills label{cursor:pointer;border:2px solid var(--ink);border-radius:99px;padding:7px 14px;font-weight:700;font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink);background:#fff;transition:.15s}
 .pills input:checked + label{background:var(--lime)}
 .send-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:4px}
 .send-row small{color:var(--muted);font-size:13px}
 .send{width:58px;height:58px;border-radius:50%;border:2px solid var(--ink);background:var(--lime);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .2s, box-shadow .2s;flex:none}
 .send:hover{transform:translate(-2px,-2px) rotate(-12deg);box-shadow:4px 4px 0 var(--ink)}
-.sent-msg{display:none;padding:22px;font-weight:700}
-.sent-msg.show{display:block}
+.sent-msg{font-weight:700}
+.sent-msg.show{padding:22px}
 
 /* ---------- FOOTER ---------- */
 footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;position:relative;overflow:hidden}
@@ -359,9 +373,9 @@ footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;position:rel
   .services-grid{gap:34px 22px}
 }
 @media (max-width:900px){
-  .nav-links{position:fixed;inset:82px 0 auto 0;flex-direction:column;gap:0;background:var(--cream);border-bottom:2px solid var(--ink);transform:translateY(-130%);transition:transform .35s;padding:10px 28px 24px}
+  .nav-links{position:fixed;inset:82px 0 auto 0;flex-direction:column;gap:0;background:var(--cream);border-bottom:2px solid var(--ink);transform:translateY(-130%);visibility:hidden;transition:transform .35s, visibility .35s;padding:10px 28px 24px}
   .nav-links a{padding:16px 0;font-size:20px;border-bottom:1px solid var(--grey)}
-  .nav-links.open{transform:none}
+  .nav-links.open{transform:none;visibility:visible}
   .menu-btn{display:block}
   nav .btn{display:none}
   .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
@@ -396,7 +410,7 @@ footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;position:rel
   *,*::before,*::after{animation:none!important;transition:none!important}
   .chat,.reveal{opacity:1;transform:none}
   .chat .content{opacity:1!important}
-  .typing{display:none}
+  .typing,.motion-row{display:none}
 }
 </style>
 </head>
@@ -408,6 +422,7 @@ footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;position:rel
     <a href="#top" class="logo" aria-label="Blacklight Creative home">
       Blacklight<br>Creative
     </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     <div class="nav-links" id="navLinks">
       <a href="#work">Work</a>
       <a href="#services">Services</a>
@@ -415,11 +430,11 @@ footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;position:rel
       <a href="#contact">Contact</a>
     </div>
     <a href="#contact" class="btn btn-lime">Work with us <span class="arrow">&#8599;</span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
 <!-- ================= HERO ================= -->
+<main>
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
@@ -479,6 +494,14 @@ footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;position:rel
     </div>
   </div>
 
+  <div class="wrap motion-row">
+    <button class="motion-btn" id="motionBtn" type="button">
+      <svg class="i-pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.6" height="12" rx="1"/><rect x="8.4" y="1" width="3.6" height="12" rx="1"/></svg>
+      <svg class="i-play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg>
+      <span id="motionLabel">Pause motion</span>
+    </button>
+  </div>
+
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
       <span>Film Premieres <b>&#10022;</b> Creator Trips <b>&#10022;</b> Cons and Fests <b>&#10022;</b> TikTok Collectives <b>&#10022;</b> Gaming <b>&#10022;</b> Beauty <b>&#10022;</b> Sports <b>&#10022;</b> Creator Screenings <b>&#10022;</b></span>
@@ -491,7 +514,7 @@ footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;position:rel
 <section id="services">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sticker lilac">Services</span>
+      <h2 class="sticker lilac">Services</h2>
       <div class="sec-rule"></div>
       <span class="dots">&middot;&middot;&middot;</span>
     </div>
@@ -552,7 +575,7 @@ footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;position:rel
 <section id="work">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sticker lime">Selected Work</span>
+      <h2 class="sticker lime">Selected Work</h2>
       <svg width="80" height="40" viewBox="0 0 80 40" fill="none" aria-hidden="true"><path d="M4 22 C 24 8, 44 34, 70 20 M58 10 L72 20 L60 32" stroke="#0E0E0E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <a href="#contact" class="sec-link">Start a project &#8599;</a>
     </div>
@@ -566,7 +589,7 @@ footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;position:rel
         <div class="rail"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 11 21 3l-8 18-2-8-8-2Z"/></svg></div>
         <div class="meta">
           <span class="tag">Sports and Beauty</span>
-          <h4>Dove: The Game Is Ours</h4>
+          <h3>Dove: The Game Is Ours</h3>
           <p>Creator strategy and execution for Dove's FIFA World Cup 2026 moment, built around three creator cohorts.</p>
         </div>
               <a class="reel-link" href="https://www.instagram.com/reel/Da_vfWcxEh1/" target="_blank" rel="noopener" aria-label="Watch Dove creator content on Instagram"></a>
@@ -579,7 +602,7 @@ footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;position:rel
         <div class="rail"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 11 21 3l-8 18-2-8-8-2Z"/></svg></div>
         <div class="meta">
           <span class="tag">Animation</span>
-          <h4>Invincible Season 4</h4>
+          <h3>Invincible Season 4</h3>
           <p>90+ creators at The Montalb&aacute;n. 9.2M views and $1.3M in earned media value.</p>
         </div>
       </article>
@@ -591,7 +614,7 @@ footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;position:rel
         <div class="rail"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 11 21 3l-8 18-2-8-8-2Z"/></svg></div>
         <div class="meta">
           <span class="tag">Film Festival</span>
-          <h4>TIFF Creator Weekend</h4>
+          <h3>TIFF Creator Weekend</h3>
           <p>27 creators, a seven-course dinner in an underground cave, and 223 pieces of creator content.</p>
         </div>
       </article>
@@ -603,7 +626,7 @@ footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;position:rel
         <div class="rail"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 11 21 3l-8 18-2-8-8-2Z"/></svg></div>
         <div class="meta">
           <span class="tag">Entertainment</span>
-          <h4>HEADS OF STATE</h4>
+          <h3>HEADS OF STATE</h3>
           <p>34 creators across premieres in NYC, LA and London. 36.98M views and 2.72M engagements.</p>
         </div>
               <a class="reel-link" href="https://www.youtube.com/watch?v=_533Z_yY6kU" target="_blank" rel="noopener" aria-label="Watch HEADS OF STATE creator content on YouTube"></a>
@@ -618,15 +641,15 @@ footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;position:rel
 </section>
 
 <!-- ================= ABOUT ================= -->
-<section id="about">
+<section id="about" aria-label="About">
   <div class="wrap about-grid">
     <div class="profile reveal">
       <div class="profile-top">
         <div class="avatar">BLC</div>
         <div>
-          <div class="profile-name">Blacklight Creative
+          <h2 class="profile-name">Blacklight Creative
             <svg width="24" height="24" viewBox="0 0 24 24" aria-label="verified"><path fill="#6A2CFF" d="M12 1l2.4 2.1 3.2-.4.9 3.1 2.9 1.5-1 3 1 3-2.9 1.5-.9 3.1-3.2-.4L12 23l-2.4-2.1-3.2.4-.9-3.1-2.9-1.5 1-3-1-3 2.9-1.5.9-3.1 3.2.4Z"/><path d="m8 12.2 2.6 2.6L16.2 9" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
+          </h2>
           <div class="stats">
             <div class="stat"><b>14+</b><span>Years</span></div>
             <div class="stat"><b>4</b><span>Core services</span></div>
@@ -655,7 +678,7 @@ footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;position:rel
 <section id="contact" class="contact">
   <div class="wrap contact-grid">
     <div class="reveal">
-      <span class="collab-label">Contact</span>
+      <h2 class="collab-label">Contact</h2>
       <span class="collab">Let's<br>Collab.</span>
       <p class="collab-sub">Got a launch, a premiere, a con or a hiring gap? Tell us what you're working on and we'll get back to you within two business days.</p>
     </div>
@@ -673,8 +696,8 @@ footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;position:rel
           <div class="field"><label for="company">Brand or company</label><input id="company" name="company" autocomplete="organization"></div>
         </div>
         <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-        <div class="field">
-          <label>What do you need?</label>
+        <div class="field" role="group" aria-labelledby="needLabel">
+          <span class="group-label" id="needLabel">What do you need?</span>
           <div class="pills">
             <input type="checkbox" id="s1" name="service" value="Creator Strategy"><label for="s1">Creator Strategy</label>
             <input type="checkbox" id="s2" name="service" value="Activations and Events"><label for="s2">Activations and Events</label>
@@ -688,10 +711,12 @@ footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;position:rel
           <button class="send" type="submit" aria-label="Send message"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
         </div>
       </form>
-      <div class="sent-msg" id="sentMsg">Your email app should be open with your message ready to send. Talk soon! &#128156;</div>
+      <div class="sent-msg" id="sentMsg" role="status"></div>
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- ================= FOOTER ================= -->
 <footer>
@@ -721,8 +746,18 @@ const nav = document.getElementById("nav");
 addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10), { passive: true });
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
-menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
-navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+function setMenu(open) {
+  navLinks.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+}
+menuBtn.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+nav.addEventListener("keydown", e => {
+  if (e.key === "Escape" && navLinks.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+});
+nav.addEventListener("focusout", e => {
+  if (e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false);
+});
 
 /* reveal on scroll */
 const io = new IntersectionObserver(entries => {
@@ -748,16 +783,25 @@ const chatIO = new IntersectionObserver(entries => {
 }, { threshold: .2 });
 chatIO.observe(document.querySelector(".services-grid"));
 
+/* pause or play all looping motion */
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let motionOff = false;
+document.getElementById("motionBtn").addEventListener("click", () => {
+  motionOff = !motionOff;
+  document.body.classList.toggle("motion-off", motionOff);
+  document.getElementById("motionLabel").textContent = motionOff ? "Play motion" : "Pause motion";
+});
+
 /* REC timecode */
 const tc = document.getElementById("timecode");
 let sec = 0;
-setInterval(() => { sec = (sec + 1) % 16; tc.textContent = `0:${String(sec).padStart(2, "0")} / 0:15`; }, 1000);
+setInterval(() => { if (motionOff || reduceMotion.matches) return; sec = (sec + 1) % 16; tc.textContent = `0:${String(sec).padStart(2, "0")} / 0:15`; }, 1000);
 
 /* floating reactions */
 const emojis = ["\u{1F49C}", "\u{1F525}", "\u{1F60D}", "\u{1F64C}", "\u{2728}", "\u{1F440}"];
 const reactionLayers = document.querySelectorAll("[data-reactions]");
 function spawn() {
-  if (document.hidden) return;
+  if (document.hidden || motionOff || reduceMotion.matches) return;
   const layer = reactionLayers[Math.floor(Math.random() * reactionLayers.length)];
   const s = document.createElement("span");
   s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
@@ -766,7 +810,7 @@ function spawn() {
   layer.appendChild(s);
   setTimeout(() => s.remove(), 3300);
 }
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(spawn, 550);
+setInterval(spawn, 550);
 
 /* bokeh lights in phone scenes */
 document.querySelectorAll(".scene:not(.photo)").forEach(scene => {
@@ -794,7 +838,10 @@ Interested in: ${services}
 
 ${f.message.value}`;
   location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  document.getElementById("sentMsg").classList.add("show");
+  const sent = document.getElementById("sentMsg");
+  sent.textContent = "";
+  sent.classList.add("show");
+  setTimeout(() => { sent.textContent = "Your email app should be open with your message ready to send. Talk soon! \u{1F49C}"; }, 100);
 });
 </script>
 </body>
