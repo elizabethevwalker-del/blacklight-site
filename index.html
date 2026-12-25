@@ -158,6 +158,7 @@ nav.scrolled{border-color:rgba(14,14,14,.08)}
 .side-icons{position:absolute;right:10px;bottom:54px;z-index:4;display:flex;flex-direction:column;gap:12px;color:#fff;font-size:16px;text-align:center}
 .live{position:absolute;top:36px;left:14px;z-index:4;background:var(--lime);color:var(--ink);font:800 12px var(--body);letter-spacing:1px;padding:4px 8px;border-radius:6px}
 .reactions{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.reactions span::before{content:attr(data-e)}
 .reactions span{position:absolute;bottom:-30px;font-size:22px;animation:floatUp 3.2s ease-out forwards}
 @keyframes floatUp{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-360px) scale(1.2) translateX(var(--dx));opacity:0}}
 
@@ -373,8 +374,8 @@ footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;position:rel
 .foot-a11y{margin-left:20px}
 
 /* ---------- REVEAL ---------- */
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s, transform .7s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:none}
+.reveal{transform:translateY(30px);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{transform:none}
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:1060px){
@@ -814,7 +815,7 @@ function spawn() {
   if (document.hidden || motionOff || reduceMotion.matches) return;
   const layer = reactionLayers[Math.floor(Math.random() * reactionLayers.length)];
   const s = document.createElement("span");
-  s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+  s.dataset.e = emojis[Math.floor(Math.random() * emojis.length)];
   s.style.left = (55 + Math.random() * 35) + "%";
   s.style.setProperty("--dx", (Math.random() * 40 - 20) + "px");
   layer.appendChild(s);
